@@ -1,16 +1,34 @@
 import React, { useState, useRef, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const items = ["Home","About","Services","Tracking","Contact"]
+const items = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Tracking", path: "/tracking" },
+  { name: "Contact", path: "/contact" }
+]
 
 export default function Navbar(){
+  const location = useLocation()
   const [active, setActive] = useState('Home')
   const [carX, setCarX] = useState(0)
   const containerRef = useRef(null)
 
   useEffect(()=>{
+    // Update active based on current route
+    const currentItem = items.find(item => item.path === location.pathname)
+    if(currentItem) {
+      setActive(currentItem.name)
+      const idx = items.findIndex(item => item.name === currentItem.name)
+      positionCar(idx)
+    }
+  },[location.pathname])
+
+  useEffect(()=>{
     // position car on active mount
-    const idx = items.indexOf(active)
+    const idx = items.findIndex(item => item.name === active)
     positionCar(idx)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[])
@@ -28,22 +46,23 @@ export default function Navbar(){
   return (
     <header className="w-full road relative">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-neon-cyan to-neon-blue shadow-lg" />
           <div className="text-xl font-semibold neon-glow">Logi</div>
-        </div>
+        </Link>
 
         <nav ref={containerRef} className="relative flex-1 mx-6">
           <ul className="flex items-center justify-center gap-8">
             {items.map((it, i)=> (
-              <li key={it} className="nav-item relative">
-                <button
+              <li key={it.name} className="nav-item relative">
+                <Link
+                  to={it.path}
                   onMouseEnter={()=> positionCar(i)}
-                  onMouseLeave={()=> positionCar(items.indexOf(active))}
-                  onClick={()=>{ setActive(it); positionCar(items.indexOf(it)) }}
-                  className={`text-sm px-3 py-2 rounded-md transition-colors ${active===it? 'text-neon-blue':'text-gray-200/70'}`}>
-                  {it}
-                </button>
+                  onMouseLeave={()=> positionCar(items.findIndex(item => item.name === active))}
+                  onClick={()=>{ setActive(it.name); positionCar(items.findIndex(item => item.name === it.name)) }}
+                  className={`text-sm px-3 py-2 rounded-md transition-colors ${active===it.name? 'text-neon-blue':'text-gray-200/70'}`}>
+                  {it.name}
+                </Link>
               </li>
             ))}
           </ul>

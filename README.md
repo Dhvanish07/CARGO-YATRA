@@ -1,11 +1,11 @@
-# Logi — Futuristic Logistics Landing (Frontend)
+# Cargoयात्रा — Futuristic Logistics Landing (Frontend)
 
 This repository is a frontend scaffold for a futuristic logistics landing page using React, Vite, Tailwind CSS, React Three Fiber (Three.js) and Framer Motion.
 
 Features included:
 - 3D hero globe with animated shipment primitives
 - Navbar styled as a 3D road with a car indicator that moves on hover/click
-- Services section with Air/Ocean/Truck small 3D scenes
+- Services section with Air/Ocean/Land small 3D scenes
 - Shipment Tracking canvas with globe and live-tracking markers
 - Dark neon styling via Tailwind CSS
 

@@ -39,7 +39,7 @@ export default function HeroScene(){
   return (
     <>
       <Globe />
-      {/* planes / ships / trucks as simple moving primitives */}
+      {/* planes / ships / land vehicles as simple moving primitives */}
       <Shipment color={'#00f0ff'} radius={3.6} speed={0.6} offset={0} />
       <Shipment color={'#ff7a18'} radius={2.6} speed={0.9} offset={1.2} />
       <Shipment color={'#0088ff'} radius={3.0} speed={0.4} offset={2.1} />

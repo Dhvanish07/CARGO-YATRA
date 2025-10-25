@@ -5,8 +5,8 @@ export default function Footer(){
     <footer className="bg-[#060714] py-8 mt-8">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <div className="text-lg font-semibold neon-glow">Logi</div>
-          <div className="text-gray-400 text-sm mt-1">© {new Date().getFullYear()} Logi Inc. All rights reserved.</div>
+          <div className="text-lg font-semibold neon-glow">Cargoयात्रा</div>
+          <div className="text-gray-400 text-sm mt-1">© {new Date().getFullYear()} Cargoयात्रा Inc. All rights reserved.</div>
         </div>
 
         <div className="flex items-center gap-4">

@@ -165,8 +165,8 @@ export default function Contact() {
                   <span className="text-2xl">📧</span>
                   <div>
                     <p className="font-semibold">Email</p>
-                    <p className="text-gray-300">info@logi.com</p>
-                    <p className="text-gray-300">support@logi.com</p>
+                    <p className="text-gray-300">info@cargoyatra.com</p>
+                    <p className="text-gray-300">support@cargoyatra.com</p>
                   </div>
                 </div>
 
@@ -175,7 +175,7 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold">Phone</p>
                     <p className="text-gray-300">+1 (555) 123-4567</p>
-                    <p className="text-gray-300">+1 (800) LOGI-NOW</p>
+                    <p className="text-gray-300">+1 (800) CARGO-NOW</p>
                   </div>
                 </div>
 
